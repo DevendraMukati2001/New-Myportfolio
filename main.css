@@ -839,6 +839,59 @@ font-size: 16px;
         text-align: center;
     }
 }
+@media (max-width:768px){
+    header{
+        padding: 15px 5%;
+    }
+    .logo{
+        font-size: 28px;
+    }
+    .navlist{
+        background: var(--bg-color);
+        padding: 2rem 0;
+        border-radius: 0 0 10px 10px;
+    }
+    .navlist a{
+        font-size: 18px;
+        margin: 15px 0;
+        display: block;
+        text-align: center;
+    }
+    .home-text h1{
+        font-size: 2.5rem;
+    }
+    .home-text h3{
+        font-size: 1.5rem;
+    }
+    .home-text p{
+        font-size: 0.95rem;
+    }
+    section{
+        padding: 120px 5% 80px;
+    }
+    .services-content{
+        grid-template-columns: 1fr;
+    }
+    .technical-bar{
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .portfolio-content{
+        grid-template-columns: 1fr;
+    }
+    .quick-links{
+        grid-template-columns: 1fr;
+    }
+    .end{
+        flex-direction: column;
+        text-align: center;
+    }
+    .button a{
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+        margin: 20px 10px 20px 0;
+    }
+}
 @media (max-width:920px){
     #menu-icon{
         display: block;
@@ -883,6 +936,85 @@ font-size: 16px;
         align-items: center;
         gap: 2.5rem;
         margin-top: 5rem;
+    }
+}
+@media (max-width:768px){
+    .timeline-container,
+    .journey-timeline{
+        padding: 0 1rem;
+    }
+    .timeline-line,
+    .journey-line{
+        left: 20px;
+    }
+    .timeline-item,
+    .journey-item{
+        width: 100%;
+        padding-left: 60px;
+        padding-right: 1rem;
+    }
+    .timeline-item.left,
+    .timeline-item.right,
+    .journey-item.left,
+    .journey-item.right{
+        left: 0;
+        text-align: left;
+    }
+    .timeline-item.left .timeline-icon,
+    .timeline-item.right .timeline-icon,
+    .journey-item.left .journey-icon,
+    .journey-item.right .journey-icon{
+        left: 0;
+        right: auto;
+    }
+    .timeline-item.left .timeline-header,
+    .timeline-item.right .timeline-header,
+    .journey-item.left .journey-header,
+    .journey-item.right .journey-header{
+        align-items: flex-start;
+    }
+    .timeline-item.left .timeline-tags,
+    .timeline-item.right .timeline-tags,
+    .journey-item.left .journey-tags,
+    .journey-item.right .journey-tags{
+        justify-content: flex-start;
+    }
+    .timeline-content,
+    .journey-content{
+        padding: 1.5rem;
+    }
+    .timeline-header h3,
+    .journey-header h3{
+        font-size: 1.2rem;
+    }
+    .timeline-role,
+    .journey-org{
+        font-size: 1rem;
+    }
+    .timeline-desc,
+    .journey-desc{
+        font-size: 0.9rem;
+    }
+    .timeline-highlights li,
+    .journey-desc{
+        font-size: 0.85rem;
+    }
+    .timeline-tag,
+    .journey-year{
+        font-size: 0.75rem;
+        padding: 0.3rem 0.6rem;
+    }
+    .timeline-icon,
+    .journey-icon{
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    .main-text h2{
+        font-size: 2rem;
+    }
+    .main-text p{
+        font-size: 0.9rem;
     }
 }
 
