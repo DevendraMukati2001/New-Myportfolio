@@ -225,6 +225,7 @@
     landvista: { kind: 2, a: [.02, .20, .24], b: [.16, .48, .24], d: [.7, 1, .85], size: 1 },
     crm:       { kind: 1, a: [.26, .12, .45], b: [.72, .48, .88], d: [1, .8, 1], size: 1.1 },
     whatsapp:  { kind: 0, a: [.02, .24, .14], b: [.22, .72, .42], d: [.6, 1, .76], size: .8 },
+    yours:     { kind: 2, a: [.05, .07, .32], b: [.22, .34, .95], d: [.75, .84, 1], size: 1 },
     floorplan: { kind: 0, a: [.22, .23, .30], b: [.62, .65, .74], d: [.85, .9, 1], size: .8 }
   };
   var tags = [].slice.call(document.querySelectorAll('[data-planet]'));
@@ -240,6 +241,11 @@
       if (s.dataset.scene === 'planet:' + tag.dataset.planet) { p.stop = j; p.side = +s.dataset.side || 1; }
     });
     order.push(p);
+  });
+
+  sections.forEach(function (s, j) {
+    if (s.dataset.scene !== 'planet:yours') return;
+    var p = PLANETS.yours; p.orbit = order.length; p.seed = 4.2; p.angle = 0; p.stop = j; p.side = 1; order.push(p);
   });
 
   var W, H, dpr, fw, fh, quality = 1, tops = [], sand = null, layoutH = 0;
@@ -322,7 +328,7 @@
     var inn = ease(near + 1), out = ease(near);             // arriving at, then leaving, the solar system
     var show = inn * (1 - out), zoom = mix(.35, 1, inn) * (1 + out * 2.2);
     var cx = W / 2, cy = H * (tall ? .6 : .6), unit = Math.min(W, H);
-    var n = order.length, maxA = tall ? W * .42 : Math.min(W * .43, H * .95), maxB = H * (tall ? .27 : .31);
+    var n = Math.max(tags.length, 1), maxA = tall ? W * .42 : Math.min(W * .43, H * .95), maxB = H * (tall ? .27 : .31);
     var spots = order.map(function (p) {
       var f = (p.orbit + 1.6) / (n + .6), th = p.angle + t * .05 / (.35 + f);
       return { p: p, x: cx + Math.cos(th) * maxA * f * zoom, y: cy + Math.sin(th) * maxB * f * zoom, s: Math.sin(th), f: f };
@@ -330,14 +336,14 @@
     if (show > .004) {
       use(lineP, circle); gl.uniform2f(lineP.u.uRes, canvas.width, canvas.height); gl.uniform2f(lineP.u.uC, cx * dpr, (H - cy) * dpr);
       gl.uniform1f(lineP.u.uAl, .16 * show);
-      spots.forEach(function (s) { gl.uniform2f(lineP.u.uAB, maxA * s.f * zoom * dpr, maxB * s.f * zoom * dpr); gl.drawArrays(gl.LINE_STRIP, 0, circle.n); });
+      spots.forEach(function (s) { if (!s.p.tag) return; gl.uniform2f(lineP.u.uAB, maxA * s.f * zoom * dpr, maxB * s.f * zoom * dpr); gl.drawArrays(gl.LINE_STRIP, 0, circle.n); });
     }
     use(planetP, quad); gl.uniform2f(planetP.u.uRes, canvas.width, canvas.height);
     spots.sort(function (a, b) { return a.s - b.s; });
     var sunDone = false, sun = function () { sunDone = true; drawBall(SUN, cx, cy, unit * .058 * zoom, show, [0, 0, 1], t); };
     spots.forEach(function (s) {
       if (!sunDone && s.s > 0) sun();
-      var p = s.p, r = unit * .021 * p.size * (1 + .3 * s.s) * zoom, x = s.x, y = s.y, al = show;
+      var p = s.p, r = unit * .021 * p.size * (1 + .3 * s.s) * zoom, x = s.x, y = s.y, al = p.tag ? show : 0;
       var light = norm(cx - x, y - cy, unit * .12);
       if (p.stop > 0 && near > 0) {
         var d = pos - p.stop, arrive = ease(d + 1), leave = ease(d);
@@ -351,7 +357,7 @@
         var L = norm(-.75 * p.side, .42, .5); light = norm(mix(light[0], L[0], arrive), mix(light[1], L[1], arrive), mix(light[2], L[2], arrive));
       }
       drawBall(p, x, y, r, al, light, t);
-      var tag = p.tag, vis = show > .55;
+      var tag = p.tag, vis = show > .55; if (!tag) return;
       tag.style.opacity = clamp((show - .55) * 3, 0, 1); tag.style.visibility = vis ? 'visible' : 'hidden';
       if (vis) {
         var half = tag.offsetWidth / 2 + 8;
@@ -370,11 +376,16 @@
     use(copyP, quad); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform2f(copyP.u.uRes, canvas.width, canvas.height);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-    var stars = kinds[0] === 'space' && sections[0].dataset.scene === 'galaxy' ? (pos <= 1 ? 1 - .72 * pos : .28 * (2 - pos)) : 0;
+    var stars = 0, near = 0;
+    sections.forEach(function (s, j) {
+      if (s.dataset.scene !== 'galaxy') return;
+      var d = pos - j, a = d < 0 ? 1 + d : d <= 1 ? 1 - .72 * d : .28 * (2 - d);
+      if (a > stars) { stars = a; near = d; }
+    });
     if (stars > .003) {
       gl.blendFunc(gl.ONE, gl.ONE); use(galaxyP, galaxy);
       gl.uniform2f(galaxyP.u.uRes, canvas.width, canvas.height); gl.uniform1f(galaxyP.u.uT, t);
-      gl.uniform1f(galaxyP.u.uZ, clamp(pos, 0, 1.4)); gl.uniform1f(galaxyP.u.uAl, stars); gl.uniform1f(galaxyP.u.uS, dpr * 2);
+      gl.uniform1f(galaxyP.u.uZ, clamp(near, 0, 1.4)); gl.uniform1f(galaxyP.u.uAl, stars); gl.uniform1f(galaxyP.u.uS, dpr * 2);
       gl.drawArrays(gl.POINTS, 0, galaxy.n); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     }
     if (order.length) drawPlanets(pos, t);

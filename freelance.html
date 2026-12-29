@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Freelance app and web development: Devendra Mukati</title>
+  <meta name="author" content="Devendra Mukati">
+  <meta name="description" content="Mobile apps, websites, business systems and automation by Devendra Mukati, software developer.">
+  <meta name="theme-color" content="#04050a">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Jost:wght@300;400&display=swap">
+  <link rel="stylesheet" href="main.css">
+  <script>
+    (function (r) {
+      r.classList.add('js');
+      try {
+        var saved = localStorage.getItem('dm-still');
+        var still = saved ? saved === '1' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (still) r.classList.add('still');
+        
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <canvas class="universe" aria-hidden="true"></canvas>
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="icon.svg" alt="" width="30" height="30"><span>Devendra Mukati</span></a>
+      <nav id="nav" class="nav" aria-label="Main">
+        <a href="freelance.html" aria-current="page">Freelance</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="index.html#solar">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-btn" id="open-search" aria-label="Search the site (Ctrl+K)" title="Search (Ctrl+K)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        <button class="icon-btn" id="motion" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="m8 5 11 7-11 7Z"/></svg></button>
+        <button class="icon-btn" id="sound" aria-pressed="false" aria-label="Ambient sound" title="Ambient sound"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path class="i-off" d="m17 10 4 4M21 10l-4 4"/><path class="i-on" d="M16.5 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button>
+        <a class="btn btn-main btn-s" href="https://wa.me/917470533937?text=Hi%20Devendra%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 0 0-6.9 12L4 20l4.1-1A8 8 0 1 0 12 4Z"/></svg><span>WhatsApp</span></a>
+        <button class="icon-btn" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="panel first-hero" data-scene="air" data-name="Freelance">
+      <div class="wrap split">
+        <div class="reveal">
+          <h1>Software shaped around how you work</h1>
+          <p class="lead">Tell me how your work runs today, whether on paper, in Excel or on WhatsApp. I turn it into an app or website your team can use, and you talk to me directly the whole way.</p>
+          <div class="actions"><a class="btn btn-main" href="#yours">Try it with your name</a><a class="btn btn-line" href="#plan">Plan a project</a></div>
+          <ul class="ticks row"><li>Mobile, web and backend</li><li>In Hindi or English</li></ul>
+        </div>
+        <div class="stack" aria-hidden="true">
+          <div class="win"><i></i><b>HRMS</b><div class="plate"><strong>40%</strong><span>less manual HR work</span></div></div>
+          <div class="win"><i></i><b>WhatsApp Dashboard</b><div class="plate"><strong>50%</strong><span>better response time</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="yours" class="band yours" data-scene="planet:yours" data-side="1" data-name="Try it for your business">
+      <div class="wrap split">
+        <div class="reveal">
+          <h2>Your planet is next</h2>
+          <p class="lead">Enter your business name and try the small system made for it. Add an entry, mark it paid, open a bill or change it to Hindi.</p>
+          <div class="demo-form">
+            <label class="field">Business name<input id="biz" maxlength="40" autocomplete="organization"></label>
+            <fieldset><legend>Type of business</legend><div class="pills" id="trades"></div></fieldset>
+          </div>
+          <div class="actions"><a class="btn btn-main" id="ask" href="https://wa.me/917470533937?text=Hi%20Devendra%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener noreferrer">Ask for this on WhatsApp</a><a class="btn btn-line" href="freelance.html#plan">Plan it in detail</a></div>
+        </div>
+        <div class="reveal"><div class="mini" id="mini"></div><p class="note">Sample entries only. Nothing you type here is saved or sent.</p></div>
+      </div>
+    </section>
+
+    <section id="services" class="band" data-scene="space" data-name="What I build">
+      <div class="wrap">
+        <h2 class="reveal">What I can build for you</h2>
+        <div class="acc reveal">
+          <details name="svc" open><summary>Mobile app</summary><div><p>Android and iOS apps from one React Native codebase.</p><ul class="ticks"><li>Dark and light themes</li><li>Many languages, 42+ in past work</li><li>Google Maps</li><li>In-app purchases</li></ul><a class="btn btn-main" href="#plan" data-kind="Mobile app">Plan this</a></div></details>
+          <details name="svc"><summary>Website</summary><div><p>Responsive sites that work well on phones and computers.</p><ul class="ticks"><li>Landing pages</li><li>Business websites</li><li>React or plain HTML, CSS and JavaScript</li></ul><a class="btn btn-main" href="#plan" data-kind="Website">Plan this</a></div></details>
+          <details name="svc"><summary>Web app</summary><div><p>Full products on the MERN stack, from screens to API.</p><ul class="ticks"><li>React front end</li><li>Node.js and Express API</li><li>MongoDB database</li></ul><a class="btn btn-main" href="#plan" data-kind="Web app">Plan this</a></div></details>
+          <details name="svc"><summary>Business system</summary><div><p>Software in place of registers and spreadsheets.</p><ul class="ticks"><li>CRM and follow-ups</li><li>HRMS</li><li>Property search and approvals</li></ul><a class="btn btn-main" href="#plan" data-kind="Business system">Plan this</a></div></details>
+          <details name="svc"><summary>AI or WhatsApp automation</summary><div><p>Automatic replies for your customers, by voice or chat.</p><ul class="ticks"><li>IVR voice agent</li><li>WhatsApp chat dashboard</li><li>Auto-reply bot</li></ul><a class="btn btn-main" href="#plan" data-kind="AI or WhatsApp automation">Plan this</a></div></details>
+          <details name="svc"><summary>Fix or improve an app</summary><div><p>Already have an app? I can make it faster and tidier.</p><ul class="ticks"><li>Caching and speed</li><li>State management clean-up</li><li>New screens and features</li></ul><a class="btn btn-main" href="#plan" data-kind="Fix or improve an app">Plan this</a></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="panel" data-scene="deep" data-name="How a project runs">
+      <div class="wrap reveal">
+        <h2>How a project runs</h2>
+        <ol class="steps">
+          <li class="door"><b>1</b><h3>Talk</h3><p>You explain the problem in your own words. I ask questions until it is clear.</p></li>
+          <li class="door"><b>2</b><h3>Agree</h3><p>We write down what will be built, the cost and the timeline.</p></li>
+          <li class="door"><b>3</b><h3>Build</h3><p>You see working screens along the way, while changes are still easy.</p></li>
+          <li class="door"><b>4</b><h3>Launch</h3><p>It goes live and I show your team how to use it.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="plan" class="band" data-scene="dust" data-name="Plan your project">
+      <div class="wrap">
+        <h2 class="reveal">Plan your project</h2>
+        <p class="lead">Choose what fits. Your brief fills in by itself, ready to send.</p>
+        <form class="split planner" id="planner">
+          <div class="plan-fields">
+            <fieldset><legend>What do you need?</legend><div class="pills"><label><input type="radio" name="Project" value="Mobile app"><span>Mobile app</span></label><label><input type="radio" name="Project" value="Website"><span>Website</span></label><label><input type="radio" name="Project" value="Web app"><span>Web app</span></label><label><input type="radio" name="Project" value="Business system"><span>Business system</span></label><label><input type="radio" name="Project" value="AI or WhatsApp automation"><span>AI or WhatsApp automation</span></label><label><input type="radio" name="Project" value="Fix or improve an app"><span>Fix or improve an app</span></label></div></fieldset>
+            <fieldset><legend>Should it have any of these?</legend><div class="pills"><label><input type="checkbox" name="Features" value="Login and roles"><span>Login and roles</span></label><label><input type="checkbox" name="Features" value="Admin panel"><span>Admin panel</span></label><label><input type="checkbox" name="Features" value="Payments"><span>Payments</span></label><label><input type="checkbox" name="Features" value="Hindi and English"><span>Hindi and English</span></label><label><input type="checkbox" name="Features" value="Maps"><span>Maps</span></label><label><input type="checkbox" name="Features" value="Reports"><span>Reports</span></label><label><input type="checkbox" name="Features" value="WhatsApp"><span>WhatsApp</span></label><label><input type="checkbox" name="Features" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+            <fieldset><legend>When should it start?</legend><div class="pills"><label><input type="radio" name="Start" value="As soon as possible"><span>As soon as possible</span></label><label><input type="radio" name="Start" value="In 1 to 3 months"><span>In 1 to 3 months</span></label><label><input type="radio" name="Start" value="No fixed date"><span>No fixed date</span></label></div></fieldset>
+            <label class="field">What problem should it solve?<textarea name="Problem" rows="4" maxlength="1200"></textarea></label>
+            <label class="field">Business name<input name="Business" maxlength="80" autocomplete="organization"></label>
+            <label class="field">Budget, if you have one<input name="Budget" maxlength="60"></label>
+          </div>
+          <div class="sheet brief"><h3>Your brief</h3><dl id="brief"></dl>
+            <button class="btn btn-main" value="whatsapp">Send on WhatsApp</button><button class="btn btn-line" value="email">Send by email</button><button class="btn btn-line" value="copy">Copy it</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq" class="band" data-scene="galaxy" data-name="Questions">
+      <div class="wrap split">
+        <div class="reveal"><h2>Common questions</h2><p class="lead">Want to ask something else? Write to <a href="mailto:devendramukati97@gmail.com">devendramukati97@gmail.com</a>.</p></div>
+        <div class="acc reveal">
+          <details name="faq"><summary>What will it cost?</summary><div><p>It depends on the screens and features. Send me a brief and we will agree on a price before I start.</p></div></details>
+          <details name="faq"><summary>How long will it take?</summary><div><p>That depends on the size too. A small website is much quicker than a full business system. We set a timeline together at the start.</p></div></details>
+          <details name="faq"><summary>I am not technical. Is that fine?</summary><div><p>Yes. Explain your work the way you would to a new employee, and I will handle the technical side.</p></div></details>
+          <details name="faq"><summary>Can we work remotely?</summary><div><p>Yes. WhatsApp, calls and shared screens are enough.</p></div></details>
+          <details name="faq"><summary>Can we talk in Hindi?</summary><div><p>Yes, Hindi or English, whichever you prefer.</p></div></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <p>© 2026 Devendra Mukati. Pithampur, Madhya Pradesh, India.</p>
+      <nav aria-label="Profiles">
+        <a href="https://github.com/DevendraMukati2001" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/devendra-mukati-678386219/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://t.me/devendramukati" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="palette" id="palette" aria-label="Search the site">
+    <input type="text" role="combobox" aria-expanded="true" aria-controls="results" aria-label="Search sections and projects" placeholder="Search sections, projects, links" autocomplete="off">
+    <ul id="results" role="listbox" aria-label="Results"></ul>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="universe.js"></script>
+  <script src="demo.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

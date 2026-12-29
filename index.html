@@ -31,10 +31,9 @@
     <div class="wrap header-row">
       <a class="brand" href="#universe"><img src="icon.svg" alt="" width="30" height="30"><span>Devendra Mukati</span></a>
       <nav id="nav" class="nav" aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#services">Services</a>
+        <a href="freelance.html">Freelance</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="#solar">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="tools">
@@ -51,8 +50,8 @@
     <nav class="rail" aria-label="Chapters">
       <a href="#universe"><span>Universe</span></a>
       <a href="#solar"><span>Solar system</span></a>
-      <a href="#experience"><span>Experience</span></a>
-      <a href="#services"><span>Air</span></a>
+      <a href="#yours"><span>Your planet</span></a>
+      <a href="#air"><span>Air</span></a>
       <a href="#about"><span>Water</span></a>
       <a href="#skills"><span>Deep sea</span></a>
       <a href="#dust"><span>Dust</span></a>
@@ -74,11 +73,11 @@
       </div>
       <div class="planet-tags">
         <a data-planet="landvista" href="#landvista">Landvista</a>
-        <a data-planet="whatsapp" href="#experience">WhatsApp Dashboard</a>
+        <a data-planet="whatsapp" href="portfolio.html#experience">WhatsApp Dashboard</a>
         <a data-planet="ivr" href="#ivr">IVR Agentic AI</a>
-        <a data-planet="crm" href="#experience">CRM</a>
+        <a data-planet="crm" href="portfolio.html#experience">CRM</a>
         <a data-planet="apps" href="#apps">React Native apps</a>
-        <a data-planet="floorplan" href="#experience">Floor plans</a>
+        <a data-planet="floorplan" href="portfolio.html#experience">Floor plans</a>
         <a data-planet="hrms" href="#hrms">HRMS</a>
       </div>
     </section>
@@ -123,55 +122,27 @@
       </article>
     </section>
 
-    <section id="experience" class="band" data-scene="space" data-name="Work experience">
-      <div class="wrap">
-        <h2 class="reveal">Work experience</h2>
-        <ol class="jobs">
-          <li class="sheet reveal">
-            <div class="job-head"><h3>Grow Craft IT Solutions Pvt. Ltd.</h3><span>1 year</span></div>
-            <p class="role">React Native Developer</p>
-            <ul><li>Built and deployed 4+ production React Native apps using Expo, serving thousands of active users</li><li>Designed app architecture with Context API and Zustand, cutting state-related bugs by 30%</li><li>Added dark and light themes, 42+ languages, Google Maps and native-like animations</li><li>Improved app performance by 35–45% with AsyncStorage and MMKV caching</li><li>Created device utilities and in-app purchases for premium features</li></ul>
-            <p class="tech">React Native, Expo, Zustand, Context API, MMKV</p>
-          </li>
-          <li class="sheet reveal">
-            <div class="job-head"><h3>Binjwa IT Solutions</h3><span>3 months</span></div>
-            <p class="role">Application Developer</p>
-            <ul><li>Developed a CRM that made team follow-ups 30% more efficient</li><li>Built an HRMS module that reduced manual HR work by 40%</li><li>Developed Landvista, a real-estate web app with property search and NDA approval</li><li>Integrated an IVR Agentic AI system, cutting call handling time by 35%</li><li>Built a WhatsApp chat dashboard with an auto-reply bot, improving response time by 50%</li></ul>
-            <p class="tech">React Native, Node.js, MongoDB, AI/ML, WhatsApp API</p>
-          </li>
-          <li class="sheet reveal">
-            <div class="job-head"><h3>Viionn Lab Pvt. Ltd.</h3><span>2 months</span></div>
-            <p class="role">Software Development</p>
-            <ul><li>Built a floor plan management module, making layout rendering 40% more efficient</li><li>Built responsive React.js screens on Node.js and MongoDB APIs, improving page responsiveness by 30%</li><li>Worked in Agile sprints, delivering features 20% faster</li></ul>
-            <p class="tech">React.js, Node.js, MongoDB, Agile</p>
-          </li>
-        </ol>
+    <section id="yours" class="band yours" data-scene="planet:yours" data-side="1" data-name="Try it for your business">
+      <div class="wrap split">
+        <div class="reveal">
+          <h2>Your planet is next</h2>
+          <p class="lead">Enter your business name and try the small system made for it. Add an entry, mark it paid, open a bill or change it to Hindi.</p>
+          <div class="demo-form">
+            <label class="field">Business name<input id="biz" maxlength="40" autocomplete="organization"></label>
+            <fieldset><legend>Type of business</legend><div class="pills" id="trades"></div></fieldset>
+          </div>
+          <div class="actions"><a class="btn btn-main" id="ask" href="https://wa.me/917470533937?text=Hi%20Devendra%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener noreferrer">Ask for this on WhatsApp</a><a class="btn btn-line" href="freelance.html#plan">Plan it in detail</a></div>
+        </div>
+        <div class="reveal"><div class="mini" id="mini"></div><p class="note">Sample entries only. Nothing you type here is saved or sent.</p></div>
       </div>
     </section>
 
-    <section id="projects" class="band" data-scene="space" data-name="Projects">
-      <div class="wrap">
-        <h2 class="reveal">Smaller worlds</h2>
-        <p class="lead reveal">Practice projects you can open and try.</p>
-        <ul class="grid">
-          <li><a class="card" href="https://github.com/manvimolpariya/currencyConvertor" target="_blank" rel="noopener noreferrer"><h3>Currency Converter</h3><p>Converts between currencies, for international travel.</p><span class="tech">React, HTML, CSS</span></a></li>
-          <li><a class="card" href="https://manvimolpariya-quizapp.netlify.app/" target="_blank" rel="noopener noreferrer"><h3>Quiz App</h3><p>A general knowledge quiz that makes learning fun.</p><span class="tech">JavaScript, HTML, CSS</span></a></li>
-          <li><a class="card" href="https://manvimolpariya-burgerhut.netlify.app/" target="_blank" rel="noopener noreferrer"><h3>Burger Hut</h3><p>Website design for a burger delivery menu.</p><span class="tech">JavaScript, HTML, CSS</span></a></li>
-          <li><a class="card" href="https://manvimolpariya-coffeesale.netlify.app/" target="_blank" rel="noopener noreferrer"><h3>Coffee Sale</h3><p>Website design for a coffee shop and its products.</p><span class="tech">JavaScript, HTML, CSS</span></a></li>
-          <li><a class="card" href="https://manvimolpariya-spotifyclone.netlify.app/" target="_blank" rel="noopener noreferrer"><h3>Spotify Clone</h3><p>A music streaming interface modelled on Spotify.</p><span class="tech">JavaScript, HTML, CSS</span></a></li>
-          <li><a class="card" href="https://manvimolpariya-tictactoe.netlify.app/" target="_blank" rel="noopener noreferrer"><h3>Tic Tac Toe</h3><p>The classic game, with sound and animation on every move.</p><span class="tech">JavaScript, HTML, CSS</span></a></li>
-        </ul>
-        <a class="btn btn-line" href="portfolio.html">See all 20 projects</a>
-      </div>
-    </section>
-
-    <section id="services" class="panel" data-scene="air" data-name="Services">
+    <section id="air" class="panel" data-scene="air" data-name="Where to next">
       <div class="text wide reveal">
-        <h2>What I can do for you</h2>
-        <div class="doors">
-          <div class="door"><h3>Frontend</h3><p>Responsive websites and mobile apps with React, React Native, HTML, CSS and JavaScript.</p></div>
-          <div class="door"><h3>Backend</h3><p>Server-side code, REST APIs and databases with Node.js, Express and MongoDB.</p></div>
-          <div class="door"><h3>Full stack</h3><p>The whole product on the MERN stack, from the first screen to API integration.</p></div>
+        <h2>Where shall we land?</h2>
+        <div class="doors two">
+          <a class="door" href="freelance.html"><h3>I need something built</h3><p>What I make, how a project goes, and a quick planner for yours.</p><span class="more">Freelance services →</span></a>
+          <a class="door" href="portfolio.html"><h3>I want to hire a developer</h3><p>My experience, projects, skills and education.</p><span class="more">Portfolio and experience →</span></a>
         </div>
       </div>
     </section>
@@ -182,17 +153,6 @@
         <div>
           <h2>About me</h2>
           <p class="lead">I started writing software in 2020 and completed my BCA + MCA at IIPS, DAVV in 2025. I was runner-up in a university-level coding competition, and I still enjoy learning something new with every project.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="education" class="panel" data-scene="ocean" data-name="Education">
-      <div class="text wide reveal">
-        <h2>Education</h2>
-        <div class="doors">
-          <div class="door"><p class="org">2020–2025</p><h3>BCA + MCA (Integrated)</h3><p>International Institute of Professional Studies, DAVV. BCA CGPA 7.44, MCA CGPA 7.69.</p></div>
-          <div class="door"><p class="org">2019–2020</p><h3>Class 12th (PCM)</h3><p>Pithampur Public Higher Secondary School, MP Board. 77.6%.</p></div>
-          <div class="door"><p class="org">2017–2018</p><h3>Class 10th</h3><p>Pithampur Public Higher Secondary School, MP Board. 84.8%.</p></div>
         </div>
       </div>
     </section>
@@ -253,6 +213,7 @@
   </dialog>
   <div class="toast" id="toast" role="status"></div>
   <script src="universe.js"></script>
+  <script src="demo.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

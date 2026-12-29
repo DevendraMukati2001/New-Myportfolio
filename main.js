@@ -39,7 +39,7 @@
 
   /* ambient sound: soft filtered noise that gets deeper as you travel */
   var sound = $('#sound'), audio, gain, filter;
-  sound.onclick = function () {
+  if (sound) sound.onclick = function () {
     var on = sound.getAttribute('aria-pressed') !== 'true';
     if (!audio) {
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -60,6 +60,27 @@
   };
   var TONE = { galaxy: 420, solar: 420, space: 380, air: 1100, ocean: 850, deep: 190, finale: 700, dust: 700 };
 
+  /* eased mouse wheel; touch, keyboard and trackpad zoom stay native */
+  var goal = null, wheelRaf = 0, lastY = 0, lastT = 0;
+  function stopWheel() { goal = null; if (wheelRaf) cancelAnimationFrame(wheelRaf); wheelRaf = 0; }
+  function glide(now) {
+    var k = 1 - Math.exp(-Math.min(now - lastT, 50) / 1000 * 9); lastT = now;
+    if (Math.abs(scrollY - lastY) > 4) return stopWheel();      // something else moved the page
+    lastY += (goal - lastY) * k;
+    if (Math.abs(goal - lastY) < .5) { scrollTo({ top: goal, behavior: 'instant' }); return stopWheel(); }
+    scrollTo({ top: lastY, behavior: 'instant' }); wheelRaf = requestAnimationFrame(glide);
+  }
+  addEventListener('wheel', function (e) {
+    if (e.ctrlKey || e.shiftKey || e.defaultPrevented || root.classList.contains('still') || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (e.target.closest && e.target.closest('dialog, textarea')) return;
+    e.preventDefault();
+    if (goal === null) { goal = lastY = scrollY; lastT = performance.now(); }
+    var step = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1);
+    goal = Math.max(0, Math.min(root.scrollHeight - innerHeight, goal + step));
+    if (!wheelRaf) wheelRaf = requestAnimationFrame(glide);
+  }, { passive: false });
+  ['keydown', 'pointerdown', 'touchstart'].forEach(function (t) { addEventListener(t, stopWheel, { passive: true }); });
+
   /* current stop: rail and sound */
   var rail = all('.rail a'), stops = all('[data-scene]'), queued = false;
   function whereAmI() {
@@ -76,6 +97,7 @@
   /* tall stops are centred on screen when you jump to them */
   function go(hash, smooth) {
     var el = document.getElementById(hash.slice(1)); if (!el) return false;
+    stopWheel();
     var r = el.getBoundingClientRect(), y = r.top + scrollY;
     if (el.matches('.stop') && innerWidth < 760) y += r.height - innerHeight * 1.38;
     else if (el.matches('.panel:not(.hero):not(.solar)')) y += (r.height - innerHeight) / 2;
@@ -113,8 +135,9 @@
   /* search */
   var box = $('#palette'), input = box.querySelector('input'), list = $('#results'), items = [], shown = [], at = 0;
   all('[data-name]').forEach(function (s) { items.push({ t: s.dataset.name, k: 'Section', run: function () { go('#' + s.id, true); } }); });
-  if (!$('#universe')) items.push({ t: 'Home', k: 'Page', run: function () { location.href = 'index.html'; } });
-  else items.push({ t: 'All projects', k: 'Page', run: function () { location.href = 'portfolio.html'; } });
+  [['Home', 'index.html'], ['Freelance services', 'freelance.html'], ['Plan a project', 'freelance.html#plan'], ['Portfolio: experience, projects, skills', 'portfolio.html']].forEach(function (p) {
+    items.push({ t: p[0], k: 'Page', run: function () { location.href = p[1]; } });
+  });
   all('.card').forEach(function (a) { items.push({ t: a.querySelector('h3').textContent, k: 'Project', run: function () { window.open(a.href, '_blank', 'noopener'); } }); });
   items.push({ t: 'Copy email address', k: 'Action', run: copyEmail });
   all('.footer nav a').forEach(function (a) { items.push({ t: a.textContent, k: 'Profile', run: function () { window.open(a.href, '_blank', 'noopener'); } }); });
