@@ -1,3 +1,21 @@
+/* fonts: Google Fonts, SIL Open Font License */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300 400;
+  font-display: swap;
+  src: url(fonts/jost.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/figtree.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --ink: #f3f4fb;
   --muted: #c3c7da;
@@ -8,7 +26,7 @@
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { background: #04050a; scroll-behavior: smooth; scroll-padding-top: var(--header); -webkit-text-size-adjust: 100%; }
+html { background: radial-gradient(circle at 75% 10%, #14194a, transparent 50%) fixed, radial-gradient(circle at 20% 90%, #2c0f33, transparent 45%) fixed, #04050a; scroll-behavior: smooth; scroll-padding-top: var(--header); -webkit-text-size-adjust: 100%; }
 html.still { scroll-behavior: auto; }
 body { margin: 0; color: var(--ink); font: 400 16px/1.6 Figtree, system-ui, sans-serif; overflow-x: hidden; }
 h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
@@ -22,7 +40,8 @@ h3 { font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
 :focus-visible { outline: 2px solid #ffc27a; outline-offset: 3px; border-radius: 6px; }
 
 .universe { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; pointer-events: none;
-  background: radial-gradient(circle at 50% 75%, #2b2467, #04050a 65%); }
+  opacity: 0; transition: opacity 1.2s; }
+.gl .universe { opacity: 1; }
 .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
 .skip { position: fixed; left: 12px; top: -80px; z-index: 50; padding: 10px 16px; background: #fff; color: #111; border-radius: 8px; }
 .skip:focus { top: 12px; }
@@ -149,12 +168,27 @@ legend, .field { font-weight: 600; font-size: .95rem; }
 
 /* motion */
 .intro { display: none; }
-.opening .intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 30; background: #04050a; pointer-events: none; animation: gone .9s 1.5s forwards; }
-.intro p { font: 300 clamp(1.3rem, 5vw, 3rem) Jost, sans-serif; text-transform: uppercase; letter-spacing: .12em; text-align: center; animation: title 2.2s both; }
-@keyframes gone { to { opacity: 0; visibility: hidden; } }
-@keyframes title { from { opacity: 0; letter-spacing: .4em; } 45%, 75% { opacity: 1; letter-spacing: .12em; } to { opacity: 0; } }
+.opening .intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
+.intro::before, .intro::after { content: ""; position: absolute; left: 0; right: 0; height: 50.5%; background: #000; }
+.intro::before { top: 0; transform-origin: top; }
+.intro::after { bottom: 0; transform-origin: bottom; }
+.intro p { position: relative; z-index: 1; font: 300 clamp(1.35rem, 4.6vw, 3.9rem)/1.4 Jost, sans-serif; text-transform: uppercase; white-space: pre; text-shadow: 0 0 34px rgba(170, 180, 255, .55); }
+.intro span { display: inline-block; opacity: 0; }
+.roll .intro::before, .roll .intro::after { animation: bars 5.4s cubic-bezier(.65, 0, .2, 1) both; }
+.roll .intro span { animation: letter 4.7s linear both; animation-delay: calc(var(--far) * 45ms); }
+.hero > *, .header, .rail { transition: opacity 1.4s; }
+.opening .hero > *, .opening .header, .opening .rail { opacity: 0; }
+@keyframes bars { 0%, 26% { transform: none; } 58%, 74% { transform: scaleY(.24); } 100% { transform: scaleY(0); } }
+@keyframes letter {
+  0% { opacity: 0; filter: blur(14px); transform: translateX(0) scale(1.22); }
+  32% { opacity: 1; filter: blur(0); }
+  68% { opacity: 1; filter: blur(0); }
+  100% { opacity: 0; filter: blur(9px); transform: translateX(calc(var(--at) * .3em)) scale(1); }
+}
 .js:not(.still) .reveal { opacity: 0; translate: 0 26px; transition: opacity .8s, translate .8s; }
 .js:not(.still) .reveal.on { opacity: 1; translate: none; }
+.js:not(.still) .hero > .reveal { transition: opacity 1.6s, translate 1.6s; }
+.js.opening:not(.still) .hero > .reveal { opacity: 0; translate: 0 26px; }
 
 @media (max-width: 900px) {
   .rail { display: none; }

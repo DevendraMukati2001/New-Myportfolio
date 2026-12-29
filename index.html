@@ -8,9 +8,7 @@
   <meta name="description" content="Portfolio of Devendra Mukati, software developer. Mobile apps, web apps and business systems with React Native, React, Node.js and MongoDB.">
   <meta name="theme-color" content="#04050a">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Jost:wght@300;400&display=swap">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/jost.woff2" crossorigin>
   <link rel="stylesheet" href="main.css">
   <script>
     (function (r) {
@@ -19,7 +17,12 @@
         var saved = localStorage.getItem('dm-still');
         var still = saved ? saved === '1' : matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (still) r.classList.add('still');
-        if (!still && !location.hash && !sessionStorage.getItem('dm-intro')) { r.classList.add('opening'); sessionStorage.setItem('dm-intro', '1'); }
+        // opening titles: on every fresh visit or refresh, but not when coming back from another page here
+        var nav = performance.getEntriesByType('navigation')[0], fresh = !sessionStorage.getItem('dm-intro') || (nav && nav.type === 'reload');
+        if (!still && !location.hash && fresh) {
+          r.classList.add('opening'); sessionStorage.setItem('dm-intro', '1');
+          window.introGuard = setTimeout(function () { r.classList.remove('opening'); }, 6000); // in case main.js never loads
+        }
       } catch (e) {}
     })(document.documentElement);
   </script>
@@ -212,8 +215,8 @@
     <ul id="results" role="listbox" aria-label="Results"></ul>
   </dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="universe.js"></script>
-  <script src="demo.js"></script>
   <script src="main.js"></script>
+  <script src="demo.js"></script>
+  <script src="universe.js"></script>
 </body>
 </html>

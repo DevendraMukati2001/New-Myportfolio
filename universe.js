@@ -116,14 +116,15 @@
     'void main(){float r=length(v);vec4 o=vec4(0.);float z=r<1.?sqrt(1.-r*r):0.;float aa=fwidth_(r);',
     ' vec3 n=vec3(v,z);float ct=cos(.35),st=sin(.35);vec3 q=vec3(n.x*ct+n.y*st,-n.x*st+n.y*ct,n.z);',
     ' float sp=uT*.07+uSeed;q=vec3(q.x*cos(sp)+q.z*sin(sp),q.y,-q.x*sin(sp)+q.z*cos(sp));',
-    ' if(uKind>2.5){',                                              // sun
-    '  if(r<1.){float f=f3(q*4.+uT*.08);vec3 c=mix(vec3(.95,.30,.04),vec3(1.,.86,.42),smoothstep(.3,.68,f));o=vec4(c*(.75+.45*z),1.);}',
+    // one shared noise lookup for every kind keeps this quick to compile; order: rocky, gas bands, ocean world, sun
+    ' vec3 k=uKind<.5?q*2.3+uSeed:uKind<1.5?q*vec3(1.5,4.,1.5)+uSeed:uKind<2.5?q*3.+uSeed:q*4.+uT*.08;',
+    ' float f=f3(k);if(uKind>2.5){',
+    '  if(r<1.){vec3 c=mix(vec3(.95,.30,.04),vec3(1.,.86,.42),smoothstep(.3,.68,f));o=vec4(c*(.75+.45*z),1.);}',
     '  float g=exp(-max(r-1.,0.)*2.6)*smoothstep(uE,1.,r);o.rgb+=vec3(1.,.48,.14)*g*(r<1.?.12:.6);',
     ' }else{',
-    '  float f;if(uKind<.5)f=f3(q*2.3+uSeed);',                      // rocky
-    '  else if(uKind<1.5)f=.5+.5*sin(q.y*9.+f3(q*vec3(1.5,4.,1.5)+uSeed)*5.);', // gas bands
-    '  else f=f3(q*1.7+f3(q*3.+uSeed)*1.5);',                        // ocean world
-    '  vec3 c=mix(uA,uB,smoothstep(.30,.62,f));c=mix(c,uD,smoothstep(.58,.8,f3(q*4.5+uSeed*2.)));',
+    '  float g=f3(uKind>1.5?q*1.7+f*1.5:q*4.5+uSeed*2.);float cl=g;',
+    '  if(uKind>1.5){cl=f*.55+g*.5;f=g;}else if(uKind>.5)f=.5+.5*sin(q.y*9.+f*5.);',
+    '  vec3 c=mix(uA,uB,smoothstep(.30,.62,f));c=mix(c,uD,smoothstep(.58,.8,cl));',
     '  float d=max(dot(n,uL),0.);c*=pow(d,.8)*1.25+.018;c+=uD*pow(1.-z,3.)*(d*.9+.02);',
     '  float m=smoothstep(1.+aa,1.-aa,r);o=vec4(c*m,m);',
     '  float lit=clamp(dot(normalize(v+1e-4),uL.xy)*.6+.5,0.,1.);',
@@ -137,10 +138,10 @@
   ].join('\n').replace('fwidth_(r)', '1.5/uPx').replace('uniform float uT,', 'uniform float uPx,uT,');
 
   // a = radius, angle, height, random
-  var GALAXY_V = 'attribute vec4 a;uniform vec2 uRes;uniform float uT,uZ,uAl,uS;varying vec4 c;' +
-    'void main(){float th=a.y+uT*.045/(a.x+.25);vec3 p=vec3(a.x*cos(th),a.z,a.x*sin(th));' +
+  var GALAXY_V = 'attribute vec4 a;uniform vec2 uRes;uniform float uT,uZ,uAl,uS,uI;varying vec4 c;' +
+    'void main(){float th=a.y+uT*.045/(a.x+.25)-uI*1.1;vec3 p=vec3(a.x*cos(th),a.z,a.x*sin(th));' +
     'float t=.42+uZ*.35;p=vec3(p.x,p.y*cos(t)+p.z*sin(t),-p.y*sin(t)+p.z*cos(t));' +
-    'float z=p.z+1.9-uZ*1.25;float f=1.25;vec2 q=p.xy*f/max(z,.05);q.x*=uRes.y/uRes.x;q.y-=.52-uZ*.4;' +
+    'float z=p.z+1.9-uZ*1.25+uI*2.6;float f=1.25;vec2 q=p.xy*f/max(z,.05);q.x*=uRes.y/uRes.x;q.y-=(.52-uZ*.4)*(1.-uI);' +
     'gl_Position=vec4(q,0.,z<.06?-2.:1.);gl_PointSize=clamp(uS*(.7+a.w*1.6)/max(z,.2),1.,uS*7.);' +
     'vec3 k=mix(vec3(1.,.80,.46),vec3(.92,.34,.52),smoothstep(.08,.5,a.x));k=mix(k,vec3(.30,.36,1.),smoothstep(.5,1.15,a.x));' +
     'c=vec4(k,uAl*(.35+.65*fract(a.w*7.))*smoothstep(.06,.4,z));}';
@@ -159,20 +160,25 @@
   var LINE_F = 'precision mediump float;uniform float uAl;void main(){gl_FragColor=vec4(.5,.6,1.,1.)*uAl;}';
   var COPY_F = 'precision mediump float;uniform sampler2D uTex;uniform vec2 uRes;void main(){gl_FragColor=texture2D(uTex,gl_FragCoord.xy/uRes);}';
 
+  var pending = [], parallel = gl.getExtension('KHR_parallel_shader_compile');
   function program(vs, fs) {
     var p = gl.createProgram();
     [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(function (s) {
       var o = gl.createShader(s[0]);
       gl.shaderSource(o, s[1]); gl.compileShader(o);
-      if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o));
       gl.attachShader(p, o);
     });
     gl.bindAttribLocation(p, 0, 'a');
     gl.linkProgram(p);
+    var pr = { p: p, u: {} }; pending.push(pr);
+    return pr;
+  }
+  // asking for a result too early freezes the page, so this runs once the browser says it is done
+  function finish(pr) {
+    var p = pr.p;
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-    var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    var u = pr.u, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
     for (var i = 0; i < n; i++) { var name = gl.getActiveUniform(p, i).name; u[name] = gl.getUniformLocation(p, name); }
-    return { p: p, u: u };
   }
   function buffer(data, size) {
     var b = gl.createBuffer();
@@ -189,11 +195,11 @@
     return BACK[k] ? k : k === 'finale' ? 'dust' : 'space';
   });
   var back = {}, planetP, galaxyP, sandP, lineP, copyP;
-  try {
+  (function () {
     kinds.forEach(function (k) { back[k] = back[k] || program(QUAD, HEAD + BACK[k].join('\n')); });
     planetP = program(PLANET_V, PLANET_F); galaxyP = program(GALAXY_V, DOT_F);
     sandP = program(SAND_V, DOT_F); lineP = program(LINE_V, LINE_F); copyP = program(QUAD, COPY_F);
-  } catch (e) { console.error('Background shaders failed:', e.message); return; }
+  })();
 
   /* ---------- geometry ---------- */
   var small = Math.min(innerWidth, innerHeight) < 600;
@@ -385,7 +391,7 @@
     if (stars > .003) {
       gl.blendFunc(gl.ONE, gl.ONE); use(galaxyP, galaxy);
       gl.uniform2f(galaxyP.u.uRes, canvas.width, canvas.height); gl.uniform1f(galaxyP.u.uT, t);
-      gl.uniform1f(galaxyP.u.uZ, clamp(near, 0, 1.4)); gl.uniform1f(galaxyP.u.uAl, stars); gl.uniform1f(galaxyP.u.uS, dpr * 2);
+      gl.uniform1f(galaxyP.u.uZ, clamp(near, 0, 1.4)); gl.uniform1f(galaxyP.u.uAl, stars); gl.uniform1f(galaxyP.u.uI, ease(fall)); gl.uniform1f(galaxyP.u.uS, dpr * 2);
       gl.drawArrays(gl.POINTS, 0, galaxy.n); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     }
     if (order.length) drawPlanets(pos, t);
@@ -397,15 +403,19 @@
     }
   }
 
+  /* opening shot: start far from the galaxy, fall towards it as the titles play */
+  var fall = root.classList.contains('opening') ? 1 : 0, falling = false;
+
   /* ---------- loop ---------- */
-  var pos = 0, time = 20, last = 0, dirty = true, slow = 0, dead = false;
+  var ready = false, pos = 0, time = 20, last = 0, dirty = true, slow = 0, dead = false;
   function frame(now) {
     if (dead) return;
     requestAnimationFrame(frame);
     var raw = (now - last) / 1000, dt = Math.min(raw, .05), still = root.classList.contains('still'); last = now;
     var to = target(), before = pos;
     pos = still || Math.abs(to - pos) < .0004 ? to : mix(pos, to, 1 - Math.exp(-dt * 7));
-    if (!still) time += dt;
+    if (falling && fall > 0) fall = Math.max(0, fall - dt / (root.classList.contains('opening') ? 6 : 2));
+    if (still) fall = 0; else time += dt;
     if (still && !dirty && before === pos) return;
     dirty = false; draw(pos, time);
     // slower computers get a smaller background instead of a jerky one
@@ -414,12 +424,23 @@
   }
   canvas.addEventListener('webglcontextlost', function () { dead = true; root.classList.remove('gl'); tags.forEach(function (t) { t.removeAttribute('style'); }); });
   addEventListener('resize', function () {
+    if (!ready) return;
     // phones resize while the address bar hides: only re-measure unless the canvas itself changed
     if (canvas.clientWidth !== W || canvas.clientHeight !== H) resize(); else measure();
   });
-  if ('ResizeObserver' in window) new ResizeObserver(function () { if (root.scrollHeight !== layoutH) { measure(); dirty = true; } }).observe(document.body);
-  root.classList.add('gl');
-  resize(); pos = target();
-  if (document.fonts && document.fonts.load) document.fonts.load('400 100px Jost').then(function () { makeSand(); measure(); dirty = true; }).catch(function () {});
-  requestAnimationFrame(frame);
+  if ('ResizeObserver' in window) new ResizeObserver(function () { if (ready && root.scrollHeight !== layoutH) { measure(); dirty = true; } }).observe(document.body);
+  function start() {
+    if (dead) return;
+    // one program per frame, so even finishing them never makes the page stutter
+    try {
+      if (pending.length) {
+        if (!parallel || gl.getProgramParameter(pending[0].p, parallel.COMPLETION_STATUS_KHR)) finish(pending.shift());
+        return requestAnimationFrame(start);
+      }
+    } catch (e) { console.error('Background shaders failed:', e.message); return; }
+    resize(); pos = target(); ready = falling = true; last = performance.now();
+    draw(pos, time); root.classList.add('gl'); requestAnimationFrame(frame);
+  }
+  if (document.fonts && document.fonts.load) document.fonts.load('400 100px Jost').then(function () { if (ready) { makeSand(); measure(); dirty = true; } }).catch(function () {});
+  requestAnimationFrame(start);
 })();

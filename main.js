@@ -5,6 +5,31 @@
   var all = function (s) { return [].slice.call(document.querySelectorAll(s)); };
   var EMAIL = 'devendramukati97@gmail.com', PHONE = '917470533937';
 
+  /* opening titles: letters drift apart in slow motion; any input skips them */
+  if (root.classList.contains('opening') && $('.intro p')) (function () {
+    var p = $('.intro p'), text = p.textContent, mid = (text.length - 1) / 2, started = false;
+    clearTimeout(window.introGuard);
+    p.textContent = '';
+    text.split('').forEach(function (ch, i) {
+      var s = document.createElement('span'); s.textContent = ch;
+      s.style.setProperty('--at', i - mid); s.style.setProperty('--far', Math.abs(i - mid)); p.appendChild(s);
+    });
+    var skips = ['wheel', 'pointerdown', 'keydown', 'touchstart'];
+    function end() {
+      root.classList.remove('opening', 'roll');
+      skips.forEach(function (t) { removeEventListener(t, end); });
+      dispatchEvent(new Event('intro-end'));
+    }
+    function roll() {
+      if (started || !root.classList.contains('opening')) return;
+      started = true; root.classList.add('roll'); dispatchEvent(new Event('intro-roll')); setTimeout(end, 5400);
+    }
+    skips.forEach(function (t) { addEventListener(t, end, { passive: true }); });
+    // wait briefly for the title font so the name does not change shape mid-way
+    if (document.fonts && document.fonts.load) document.fonts.load('300 40px Jost').then(roll, roll);
+    setTimeout(roll, 1200);
+  })();
+
   /* toast */
   var toast = $('#toast'), toastTimer;
   function say(text) {
